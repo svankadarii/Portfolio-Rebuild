@@ -3,8 +3,8 @@ class ApplicationController < ActionController::API
 
   before_action :authenticate_request!
 
-  rescue_from ActiveRecord::RecordNotFound,    with: :not_found
-  rescue_from ActiveRecord::RecordInvalid,     with: :unprocessable_entity
+  rescue_from ActiveRecord::RecordNotFound,       with: :not_found
+  rescue_from ActiveRecord::RecordInvalid,        with: :unprocessable_entity
   rescue_from ActionController::ParameterMissing, with: :bad_request
 
   private
@@ -31,8 +31,6 @@ class ApplicationController < ActionController::API
     header&.split(" ")&.last
   end
 
-  # --- Error renderers ---
-
   def not_found(e)
     render json: { error: e.message }, status: :not_found
   end
@@ -49,7 +47,6 @@ class ApplicationController < ActionController::API
     render json: { error: message }, status: :unauthorized
   end
 
-  # Pagy meta helper for consistent pagination envelope
   def paginate(collection)
     pagy, records = pagy(collection)
     [records, pagy_metadata(pagy)]

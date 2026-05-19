@@ -1,2 +1,1 @@
-# Make lib/ autoloaded in all environments
-Rails.application.config.autoload_lib(ignore: %w[tasks])
+# lib/ is autoloaded via config.autoload_lib in application.rb
